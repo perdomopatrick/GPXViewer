@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>↓ Look Down ↓</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+      }
+
+      #upload-area {
+        padding: 20px;
+        text-align: center;
+        border: 2px dashed #cccccc;
+        margin: 10px;
+        cursor: pointer;
+        background-color: #eeeeee;
+      }
+
+      #upload-area.dragover {
+        background-color: #dddddd;
+      }
+
+      #map {
+        flex-grow: 1;
+      }
+
+      #popup {
+        position: fixed;
+        top: 150px;
+        right: 20px;
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 12px 18px;
+        border-radius: 8px;
+        user-select: none;
+        z-index: 9999;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="upload-area">
+      <p>GPX files here</p>
+      <input type="file" id="gpx-files" multiple accept=".gpx" />
+    </div>
+    <div id="map"></div>
+    <div id="popup">
+      <div id="distance"></div>
+      <div id="duration"></div>
+    </div>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/togeojson"></script>
+    <script src="gpx-viewer.js"></script>
+  </body>
+</html>
